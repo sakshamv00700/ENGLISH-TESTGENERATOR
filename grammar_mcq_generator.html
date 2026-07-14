@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar MCQ Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a via #1e293b to #0f172a);
+            color: white;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Header Styles */
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            margin-top: 3rem;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .header-title h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .header-subtitle {
+            color: #9ca3af;
+            font-size: 1.125rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-topic {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        /* Label Styles */
+        .label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #93c5fd;
+            margin-bottom: 16px;
+        }
+
+        /* Button Styles */
+        .button {
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 12px 16px;
+            width: 100%;
+        }
+
+        .button:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #2563eb, #1d4ed8);
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(to right, #1d4ed8, #1e40af);
+            box-shadow: 0 25px 30px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, #16a34a, #15803d);
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(22, 163, 74, 0.3);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: linear-gradient(to right, #15803d, #166534);
+            box-shadow: 0 25px 30px -5px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(55, 65, 81, 0.5);
+            color: white;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(55, 65, 81, 0.7);
+        }
+
+        .btn-option {
+            width: 100%;
+            padding: 16px;
+            text-align: left;
+            background: rgba(71, 85, 105, 0.3);
+            border: 2px solid rgba(71, 85, 105, 0.3);
+            border-radius: 8px;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-option:hover {
+            border-color: rgba(71, 85, 105, 0.5);
+        }
+
+        .btn-option.selected {
+            background: rgba(37, 99, 235, 0.3);
+            border-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-topic {
+            padding: 24px;
+            border-radius: 12px;
+            border: 2px solid rgba(71, 85, 105, 0.5);
+            background: rgba(30, 41, 59, 0.5);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-topic:hover {
+            border-color: rgba(71, 85, 105, 0.8);
+        }
+
+        .btn-topic.selected {
+            background: rgba(37, 99, 235, 0.3);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-topic.custom.selected {
+            background: rgba(147, 51, 234, 0.3);
+            border-color: #a855f7;
+            box-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.3);
+        }
+
+        .topic-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .topic-name {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .topic-desc {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .btn-topic.selected .topic-name {
+            color: #93c5fd;
+        }
+
+        .btn-topic.custom.selected .topic-name {
+            color: #d8b4fe;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .info-card-title {
+            font-weight: 600;
+            color: #93c5fd;
+            margin-bottom: 4px;
+        }
+
+        .info-card-desc {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        /* Back Button */
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9ca3af;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            transition: color 0.2s ease;
+        }
+
+        .btn-back:hover {
+            color: white;
+        }
+
+        /* Input Styles */
+        .input-field {
+            width: 100%;
+            background: rgba(55, 65, 81, 0.5);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: #6b7280;
+        }
+
+        .custom-topic-box {
+            background: rgba(147, 51, 234, 0.1);
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .input-hint {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(71, 85, 105, 0.3);
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            margin-bottom: 32px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #3b82f6, #1e40af);
+            transition: width 0.3s ease;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.3);
+            color: #93c5fd;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            margin-bottom: 16px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .btn-nav {
+            padding: 12px 32px;
+            font-weight: 600;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Question Navigator */
+        .question-nav {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+        }
+
+        .nav-label {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 12px;
+        }
+
+        .nav-buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-question-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(55, 65, 81, 0.5);
+            color: #9ca3af;
+        }
+
+        .btn-question-num:hover {
+            background: rgba(55, 65, 81, 0.7);
+        }
+
+        .btn-question-num.current {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.5);
+            transform: scale(1.1);
+        }
+
+        .btn-question-num.answered {
+            background: rgba(34, 197, 94, 0.3);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            color: #86efac;
+        }
+
+        /* Results Styles */
+        .results-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .score-box {
+            display: inline-block;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            border-radius: 16px;
+            padding: 48px;
+            margin-bottom: 32px;
+        }
+
+        .score-label {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+        }
+
+        .score-percentage {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .score-percentage .percent-sign {
+            color: #6b7280;
+            font-size: 2.25rem;
+        }
+
+        .score-description {
+            font-size: 1.5rem;
+            color: #d1d5db;
+        }
+
+        .performance-message {
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+        }
+
+        .message-excellent {
+            color: #4ade80;
+        }
+
+        .message-good {
+            color: #60a5fa;
+        }
+
+        .message-fair {
+            color: #facc15;
+        }
+
+        .message-poor {
+            color: #fb923c;
+        }
+
+        /* Answer Review */
+        .review-answer {
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .review-answer.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+        }
+
+        .review-answer.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+        }
+
+        .answer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .answer-meta {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+
+        .answer-topic {
+            color: #93c5fd;
+            font-weight: 500;
+        }
+
+        .answer-badge {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge-correct {
+            background: rgba(34, 197, 94, 0.3);
+            color: #86efac;
+        }
+
+        .badge-incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+
+        .answer-question {
+            color: white;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .answer-options {
+            margin-bottom: 16px;
+        }
+
+        .answer-option {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid transparent;
+        }
+
+        .answer-option.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border-left-color: #22c55e;
+        }
+
+        .answer-option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-left-color: #ef4444;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            color: #60a5fa;
+            margin-right: 12px;
+        }
+
+        .answer-option.correct .option-letter {
+            color: #86efac;
+        }
+
+        .answer-option.wrong .option-letter {
+            color: #fca5a5;
+        }
+
+        .explanation-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            border-radius: 4px;
+        }
+
+        .explanation-label {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+
+        .explanation-text {
+            color: white;
+        }
+
+        /* Loading */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-topic {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-title h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+
+            .score-box {
+                padding: 32px;
+            }
+
+            .score-percentage {
+                font-size: 3rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn-nav {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app"></div>
+
+    <script>
+        // State Management
+        const state = {
+            questions: [],
+            currentIndex: 0,
+            selectedAnswers: {},
+            showResults: false,
+            loading: false,
+            difficulty: 'medium',
+            numQuestions: 5,
+            testStarted: false,
+            showTopicSelection: false,
+            selectedTopic: 'mixed',
+            customTopic: '',
+            showCustomInput: false
+        };
+
+        const topics = [
+            { id: 'mixed', name: 'Mixed Topics', icon: '🎯' },
+            { id: 'tenses', name: 'Tenses & Verb Forms', icon: '⏰' },
+            { id: 'articles', name: 'Articles (A, An, The)', icon: '📝' },
+            { id: 'pronouns', name: 'Pronouns & References', icon: '👤' },
+            { id: 'subject_verb', name: 'Subject-Verb Agreement', icon: '🔗' },
+            { id: 'prepositions', name: 'Prepositions', icon: '📍' },
+            { id: 'conditional', name: 'Conditionals', icon: '❓' },
+            { id: 'modals', name: 'Modals & Auxiliaries', icon: '⚙️' },
+            { id: 'passive', name: 'Passive Voice', icon: '🔄' },
+            { id: 'gerunds', name: 'Gerunds & Infinitives', icon: '🚀' },
+            { id: 'adjectives', name: 'Adjectives & Adverbs', icon: '✨' },
+            { id: 'clauses', name: 'Clauses & Conjunctions', icon: '🔀' }
+        ];
+
+        // Update state helper
+        function updateState(updates) {
+            Object.assign(state, updates);
+            render();
+        }
+
+        // Generate questions
+        async function generateQuestions() {
+            if (state.showCustomInput && !state.customTopic.trim()) {
+                alert('Please enter a custom topic or select a predefined topic');
+                return;
+            }
+
+            updateState({ loading: true });
+
+            try {
+                let topicName = '';
+                let topicPrompt = '';
+
+                if (state.selectedTopic === 'custom') {
+                    topicName = state.customTopic;
+                    topicPrompt = `Focus ONLY on the following grammar topic: "${state.customTopic}". All questions must be specifically about this topic. Make the questions relevant and educational.`;
+                } else {
+                    topicName = topics.find(t => t.id === state.selectedTopic)?.name || 'Mixed Topics';
+                    topicPrompt = state.selectedTopic === 'mixed' 
+                        ? 'Make questions varied across different grammar topics.'
+                        : `Focus ONLY on the topic: ${topicName}. All questions must be about this topic.`;
+                }
+
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-6",
+                        max_tokens: 1000,
+                        messages: [
+                            {
+                                role: "user",
+                                content: `Generate exactly ${state.numQuestions} English grammar multiple choice questions with ${state.difficulty} difficulty. ${topicPrompt} Return ONLY a valid JSON array with no additional text. Each question object must have:
+- "id": unique number
+- "question": the question text
+- "options": array of 4 options (A, B, C, D)
+- "correctAnswer": correct option letter
+- "explanation": brief explanation of the correct answer
+- "topic": grammar topic
+
+Format example:
+[{"id": 1, "question": "...", "options": ["...", "...", "...", "..."], "correctAnswer": "A", "explanation": "...", "topic": "..."}]`
+                            }
+                        ]
+                    })
+                });
+
+                const data = await response.json();
+                const textContent = data.content[0].text;
+                const cleanedText = textContent.replace(/```json|```/g, '').trim();
+                const parsedQuestions = JSON.parse(cleanedText);
+
+                updateState({
+                    questions: parsedQuestions,
+                    testStarted: true,
+                    currentIndex: 0,
+                    selectedAnswers: {},
+                    showResults: false,
+                    showTopicSelection: false,
+                    loading: false
+                });
+            } catch (error) {
+                console.error('Error generating questions:', error);
+                alert('Failed to generate questions. Please try again.');
+                updateState({ loading: false });
+            }
+        }
+
+        // Calculate score
+        function calculateScore() {
+            let correct = 0;
+            state.questions.forEach(q => {
+                if (state.selectedAnswers[q.id] === q.correctAnswer) {
+                    correct++;
+                }
+            });
+            return {
+                correct,
+                total: state.questions.length,
+                percentage: Math.round((correct / state.questions.length) * 100)
+            };
+        }
+
+        // Reset test
+        function resetTest() {
+            updateState({
+                testStarted: false,
+                questions: [],
+                currentIndex: 0,
+                selectedAnswers: {},
+                showResults: false,
+                showTopicSelection: false,
+                selectedTopic: 'mixed',
+                customTopic: '',
+                showCustomInput: false
+            });
+        }
+
+        // Render functions
+        function renderHomeScreen() {
+            return `
+                <div class="header-section">
+                    <div class="header-title">
+                        <span style="font-size: 2.5rem;">📖</span>
+                        <h1>Grammar MCQ Generator</h1>
+                    </div>
+                    <p class="header-subtitle">Test and improve your English grammar skills with AI-generated questions</p>
+                </div>
+
+                <div class="card">
+                    <div class="grid-2">
+                        <div>
+                            <label class="label">
+                                🎯 Select Difficulty
+                            </label>
+                            <div>
+                                ${['beginner', 'medium', 'advanced'].map(level => `
+                                    <button class="button btn-primary" style="margin-bottom: 12px; ${state.difficulty === level ? 'background: linear-gradient(to right, #2563eb, #1d4ed8);' : 'background: rgba(55, 65, 81, 0.5);'}" 
+                                        onclick="updateState({difficulty: '${level}'})">
+                                        ${level.charAt(0).toUpperCase() + level.slice(1)}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="label">Number of Questions</label>
+                            <div>
+                                ${[5, 10, 15].map(num => `
+                                    <button class="button btn-primary" style="margin-bottom: 12px; ${state.numQuestions === num ? 'background: linear-gradient(to right, #2563eb, #1d4ed8);' : 'background: rgba(55, 65, 81, 0.5);'}" 
+                                        onclick="updateState({numQuestions: ${num}})">
+                                        ${num} Questions
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="button btn-primary" style="margin-top: 32px; font-size: 1rem; padding: 16px;" onclick="updateState({showTopicSelection: true})">
+                        Choose Topic
+                        <span style="margin-left: 8px;">→</span>
+                    </button>
+                </div>
+
+                <div class="grid-3">
+                    ${[
+                        { title: 'AI-Powered', desc: 'Generate unlimited unique questions' },
+                        { title: 'Instant Feedback', desc: 'Get explanations for every answer' },
+                        { title: 'Track Progress', desc: 'See your score and statistics' }
+                    ].map(item => `
+                        <div class="info-card">
+                            <div class="info-card-title">${item.title}</div>
+                            <div class="info-card-desc">${item.desc}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderTopicSelection() {
+            return `
+                <button class="btn-back" onclick="updateState({showTopicSelection: false})">
+                    ← Back
+                </button>
+
+                <div class="header-section" style="margin-bottom: 3rem; margin-top: 0;">
+                    <h1 style="font-size: 2.25rem;">Select Grammar Topic</h1>
+                    <p class="header-subtitle">Choose a specific topic or mix them all</p>
+                </div>
+
+                <div class="grid-topic" style="margin-bottom: 32px;">
+                    ${topics.map(topic => `
+                        <button class="btn-topic ${state.selectedTopic === topic.id && !state.showCustomInput ? 'selected' : ''}" 
+                            onclick="updateState({selectedTopic: '${topic.id}', showCustomInput: false})">
+                            <div class="topic-icon">${topic.icon}</div>
+                            <h3 class="topic-name">${topic.name}</h3>
+                        </button>
+                    `).join('')}
+
+                    <button class="btn-topic custom ${state.showCustomInput ? 'selected' : ''}" 
+                        onclick="updateState({showCustomInput: !state.showCustomInput, selectedTopic: 'custom'})">
+                        <div class="topic-icon">✍️</div>
+                        <h3 class="topic-name">Custom Topic</h3>
+                        <p class="topic-desc">Write your own</p>
+                    </button>
+                </div>
+
+                ${state.showCustomInput ? `
+                    <div class="custom-topic-box">
+                        <label class="label">📝 Enter Your Grammar Topic</label>
+                        <input type="text" class="input-field" id="customTopicInput" 
+                            placeholder="e.g., 'Sentence fragments', 'Comma splices', 'Word order'..."
+                            value="${state.customTopic}"
+                            onchange="updateState({customTopic: this.value})"
+                            onkeypress="if(event.key === 'Enter') generateQuestions()">
+                        <p class="input-hint">💡 Tip: Be specific! Examples: "Run-on sentences", "Word order in English", "Phrasal verbs"</p>
+                    </div>
+                ` : ''}
+
+                <div class="card">
+                    <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 16px;">Test Configuration</h3>
+                    <div class="grid-3" style="margin-bottom: 24px;">
+                        <div style="background: ${state.showCustomInput ? 'rgba(147, 51, 234, 0.2)' : 'rgba(55, 65, 81, 0.3)'}; padding: 16px; border-radius: 8px;">
+                            <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 4px;">Topic</p>
+                            <p style="color: ${state.showCustomInput ? '#d8b4fe' : 'white'}; font-weight: 600;">
+                                ${state.showCustomInput ? (state.customTopic || 'Enter topic...') : topics.find(t => t.id === state.selectedTopic)?.name}
+                            </p>
+                        </div>
+                        <div style="background: rgba(55, 65, 81, 0.3); padding: 16px; border-radius: 8px;">
+                            <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 4px;">Difficulty</p>
+                            <p style="color: white; font-weight: 600;">${state.difficulty.charAt(0).toUpperCase() + state.difficulty.slice(1)}</p>
+                        </div>
+                        <div style="background: rgba(55, 65, 81, 0.3); padding: 16px; border-radius: 8px;">
+                            <p style="font-size: 0.875rem; color: #9ca3af; margin-bottom: 4px;">Questions</p>
+                            <p style="color: white; font-weight: 600;">${state.numQuestions} Questions</p>
+                        </div>
+                    </div>
+
+                    <button class="button btn-success" style="font-size: 1rem; padding: 16px;" onclick="generateQuestions()" ${state.loading ? 'disabled' : ''}>
+                        ${state.loading ? `<span class="spinner"></span> Generating Questions...` : `Start Test →`}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderTestScreen() {
+            const currentQuestion = state.questions[state.currentIndex];
+            const progress = ((state.currentIndex + 1) / state.questions.length) * 100;
+
+            return `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                    <div>
+                        <h1 style="font-size: 1.875rem; font-weight: bold;">Grammar Test</h1>
+                        <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 4px;">Question ${state.currentIndex + 1} of ${state.questions.length}</p>
+                    </div>
+                    <button class="btn-back" onclick="resetTest()" style="margin: 0;">
+                        ↻
+                    </button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%"></div>
+                </div>
+
+                <div class="question-card">
+                    <div>
+                        <span class="topic-badge">${currentQuestion.topic}</span>
+                        <div class="question-text">${currentQuestion.question}</div>
+                    </div>
+
+                    <div class="options-list">
+                        ${currentQuestion.options.map((option, idx) => {
+                            const letter = String.fromCharCode(65 + idx);
+                            const isSelected = state.selectedAnswers[currentQuestion.id] === letter;
+                            return `
+                                <button class="btn-option ${isSelected ? 'selected' : ''}" 
+                                    onclick="updateState({selectedAnswers: {...state.selectedAnswers, ${currentQuestion.id}: '${letter}'}})">
+                                    <span style="color: #60a5fa; font-weight: bold; margin-right: 12px;">${letter}.</span>
+                                    <span>${option}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="button btn-secondary btn-nav" ${state.currentIndex === 0 ? 'disabled' : ''} 
+                        onclick="updateState({currentIndex: ${state.currentIndex - 1}})">
+                        ← Previous
+                    </button>
+
+                    ${state.currentIndex === state.questions.length - 1 ? `
+                        <button class="button btn-success btn-nav" onclick="updateState({showResults: true})">
+                            Submit Test →
+                        </button>
+                    ` : `
+                        <button class="button btn-primary btn-nav" 
+                            onclick="updateState({currentIndex: ${state.currentIndex + 1}})">
+                            Next →
+                        </button>
+                    `}
+                </div>
+
+                <div class="question-nav">
+                    <p class="nav-label">Progress: ${Object.keys(state.selectedAnswers).length}/${state.questions.length} answered</p>
+                    <div class="nav-buttons-grid">
+                        ${state.questions.map((q, idx) => {
+                            const isAnswered = state.selectedAnswers[q.id];
+                            const isCurrent = state.currentIndex === idx;
+                            return `
+                                <button class="btn-question-num ${isCurrent ? 'current' : ''} ${isAnswered && !isCurrent ? 'answered' : ''}" 
+                                    onclick="updateState({currentIndex: ${idx}})">
+                                    ${idx + 1}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderResultsScreen() {
+            const { correct, total, percentage } = calculateScore();
+
+            return `
+                <div class="results-header">
+                    <div class="score-box">
+                        <p class="score-label">YOUR SCORE</p>
+                        <div class="score-percentage">
+                            <span style="color: #60a5fa;">${percentage}</span>
+                            <span class="percent-sign">%</span>
+                        </div>
+                        <div class="score-description">${correct} out of ${total} correct</div>
+                    </div>
+
+                    <div class="performance-message ${percentage >= 80 ? 'message-excellent' : percentage >= 60 ? 'message-good' : percentage >= 40 ? 'message-fair' : 'message-poor'}">
+                        ${percentage >= 80 ? 'Excellent! Keep up the great work!' : 
+                          percentage >= 60 ? 'Good job! Review areas for improvement.' :
+                          percentage >= 40 ? 'Getting there! Practice more topics.' :
+                          'Keep learning! Review grammar basics.'}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 24px;">Review Your Answers</h2>
+                    <div>
+                        ${state.questions.map((q, idx) => {
+                            const userAnswer = state.selectedAnswers[q.id];
+                            const isCorrect = userAnswer === q.correctAnswer;
+                            return `
+                                <div class="review-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                                    <div class="answer-header">
+                                        <div>
+                                            <p class="answer-meta">Question ${idx + 1}</p>
+                                            <p class="answer-topic">${q.topic}</p>
+                                        </div>
+                                        <div class="answer-badge ${isCorrect ? 'badge-correct' : 'badge-incorrect'}">
+                                            ${isCorrect ? '✓ Correct' : '✗ Wrong'}
+                                        </div>
+                                    </div>
+                                    <p class="answer-question">${q.question}</p>
+                                    <div class="answer-options">
+                                        ${q.options.map((opt, i) => {
+                                            const letter = String.fromCharCode(65 + i);
+                                            const isUserSelect = userAnswer === letter;
+                                            const isCorrectOpt = q.correctAnswer === letter;
+                                            return `
+                                                <div class="answer-option ${isCorrectOpt ? 'correct' : isUserSelect && !isCorrect ? 'wrong' : ''}">
+                                                    <span class="option-letter">${letter}.</span>
+                                                    <span>${opt}</span>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                    <div class="explanation-box">
+                                        <p class="explanation-label">Explanation</p>
+                                        <p class="explanation-text">${q.explanation}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 32px;">
+                    <button class="button btn-primary btn-nav" onclick="resetTest()">
+                        ↻ Take Another Test
+                    </button>
+                </div>
+            `;
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (state.showResults) {
+                app.innerHTML = renderResultsScreen();
+            } else if (state.showTopicSelection) {
+                app.innerHTML = renderTopicSelection();
+            } else if (state.testStarted) {
+                app.innerHTML = renderTestScreen();
+            } else {
+                app.innerHTML = renderHomeScreen();
+            }
+
+            // Focus custom topic input if opened
+            if (state.showCustomInput && state.showTopicSelection) {
+                const input = document.getElementById('customTopicInput');
+                if (input) {
+                    input.focus();
+                }
+            }
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
